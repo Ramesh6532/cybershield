@@ -100,6 +100,56 @@
     <footer>
         CyberShield | Your Online Safety Partner
     </footer>
+<section class="password-checker">
+    <h2>Password Strength Checker</h2>
+    <p>Check how strong your password is.</p>
 
+    <input
+        type="password"
+        id="passwordInput"
+        placeholder="Enter a password"
+        autocomplete="new-password"
+    >
+
+    <button type="button" onclick="checkPassword()">
+        Check Password
+    </button>
+
+    <h3 id="strengthResult"></h3>
+    <p id="passwordMessage"></p>
+</section>
+<script>
+function checkPassword() {
+    const password = document.getElementById("passwordInput").value;
+    const result = document.getElementById("strengthResult");
+    const message = document.getElementById("passwordMessage");
+
+    if (password.length === 0) {
+        result.textContent = "Enter a password";
+        message.textContent = "";
+        return;
+    }
+
+    let score = 0;
+
+    if (password.length >= 8) score++;
+    if (password.length >= 12) score++;
+    if (/[a-z]/.test(password)) score++;
+    if (/[A-Z]/.test(password)) score++;
+    if (/[0-9]/.test(password)) score++;
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+
+    if (score <= 2) {
+        result.textContent = "Weak Password";
+        message.textContent = "Try a longer password with a mix of characters.";
+    } else if (score <= 4) {
+        result.textContent = "Medium Password";
+        message.textContent = "Your password could be stronger. Try adding more variety.";
+    } else {
+        result.textContent = "Strong Password";
+        message.textContent = "Good result! Consider using a unique password.";
+    }
+}
+</script>
 </body>
 </html>
