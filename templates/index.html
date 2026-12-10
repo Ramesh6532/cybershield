@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield - Stay Safe Online</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0b1220;
+            color: white;
+            text-align: center;
+        }
+
+        header {
+            padding: 25px;
+            background: #111c32;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        main {
+            margin: 100px auto;
+            padding: 25px;
+            max-width: 650px;
+        }
+
+        h1 {
+            font-size: 42px;
+            color: #38bdf8;
+        }
+
+        p {
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        input {
+            width: 85%;
+            padding: 15px;
+            border-radius: 8px;
+            border: none;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 14px 30px;
+            background: #0284c7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        footer {
+            color: #94a3b8;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>🛡️ CyberShield</header>
+
+    <main>
+        <h1>Stay Safe Online</h1>
+
+        <p>
+            Protect yourself from phishing websites,
+            suspicious links and online scams.
+        </p>
+
+        <h3>Check a suspicious website URL</h3>
+
+<form action="/scan" method="POST">
+
+    <input
+        type="text"
+        name="url"
+        placeholder="Paste website URL here"
+        value="{{ submitted_url or '' }}"
+        required
+    >
+
+    <br>
+
+    <button type="submit">Scan URL</button>
+
+</form>
+
+{% if result %}
+    <h2>Scan Result: {{ result }}</h2>
+    <p>{{ message }}</p>
+{% endif %}
+    </main>
+
+    <footer>
+        CyberShield | Your Online Safety Partner
+    </footer>
+
+</body>
+</html>
