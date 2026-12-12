@@ -17,7 +17,7 @@ pipeline {
 
         stage('Check Docker') {
             steps {
-                bat 'docker --version'
+                bat '"C:\\Users\\Ramesh\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" --version'
             }
         }
 
