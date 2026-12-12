@@ -10,23 +10,22 @@ def scan_url(url):
     if not isinstance(url, str) or not url.strip():
         return "Invalid URL", "URL cannot be empty."
 
+    if any(ord(char) < 32 or ord(char) == 127 for char in url):
+        return "Invalid URL", "URL contains invalid control characters."
+
     url = url.strip()
 
     if len(url) > 2048:
         return "Invalid URL", "URL is too long."
 
-    if any(ord(char) < 32 or ord(char) == 127 for char in url):
-        return "Invalid URL", "URL contains invalid control characters."
-
     if any(char.isspace() for char in url):
         return "Invalid URL", "URL must not contain spaces."
 
     try:
-        parsed = urlparse(url.strip())
+        parsed = urlparse(url)
 
         if parsed.scheme not in ("http", "https"):
             return "Invalid URL", "Only HTTP and HTTPS URLs are accepted."
-
         hostname = parsed.hostname
 
         if not hostname:
@@ -92,6 +91,119 @@ def health():
         "application": "CyberShield"
     }
 
+def analyze_message(message):
+    if not message or not message.strip():
+        return ["Please enter a message to analyze."]
 
+    if len(message) > 5000:
+        return ["Message is too long. Maximum 5000 characters allowed."]
+
+    text = message.lower()
+    findings = []
+
+    # OTP and PIN requests
+    if re.search(r'\b(otp|one.time password|upi pin)\b', text):
+        findings.append(
+            "Contains OTP or PIN-related language. Never share these secrets."
+        )
+    # KYC scam detection
+    if re.search(
+        r'\b(kyc update|update kyc|kyc expired|'
+        r'kyc verification|complete kyc|re-kyc)\b',
+        text
+    ):
+        findings.append(
+            "Contains KYC-related language. Verify requests directly with your bank."
+        )
+    # UPI scam detection
+    if re.search(
+        r'\b(upi collect|collect request|'
+        r'scan qr code to receive|'
+        r'approve payment request|'
+        r'upi payment pending)\b',
+        text
+    ):
+        findings.append(
+            "Contains a potentially suspicious UPI payment request."
+        )
+    # Fake job offer detection
+    if re.search(
+        r'\b(guaranteed job|job offer without interview|'
+        r'work from home job|job registration fee|'
+        r'pay to get job|employment processing fee)\b',
+        text
+    ):
+        findings.append(
+            "Contains potentially suspicious job offer language."
+        )
+
+    # Urgent threats
+    if re.search(
+       r'\b(urgent|immediately|account blocked|account suspended|'
+       r'will be blocked|account will be blocked|expires today|'
+       r'avoid suspension|verify your account)\b',
+       text
+   ):
+       findings.append(
+           "Uses urgency or account-threat language."
+       )
+
+    # Suspicious links
+    if re.search(r'https?://|www\.', text):
+        findings.append(
+            "Contains a web link. Verify the destination before opening it."
+        )
+       # Suspicious link instructions
+    if re.search(
+        r'\b(click|tap|open|visit)\s+(this|the)\s+link\b',
+        text
+    ):
+        findings.append(
+            "Encourages the user to click or open a link."
+        )
+    # Payment requests
+    if re.search(
+        r'\b(pay now|send money|transfer money|processing fee|'
+        r'registration fee|advance payment)\b',
+        text
+    ):
+        findings.append(
+            "Contains a payment request or fee-related language."
+        )
+
+    # Prize claims
+    if re.search(
+        r'\b(you won|winner|lottery|claim your prize|'
+        r'free gift|congratulations)\b',
+        text
+    ):
+        findings.append(
+            "Contains prize or reward-related language."
+        )
+
+   
+    return findings
+
+
+
+@app.route("/analyze-message", methods=["POST"])
+def analyze_message_route():
+    message = request.form.get("message", "")
+
+    findings = analyze_message(message)
+    # Calculate risk level
+    if len(findings) == 0:
+        risk_level = "LOW"
+    elif len(findings) == 1:
+        risk_level = "MEDIUM"
+    else:
+        risk_level = "HIGH"
+
+    return render_template(
+        "index.html",
+        analysis_findings=findings,
+        analyzed_message=message,
+        risk_level=risk_level
+    )
 if __name__ == "__main__":
     app.run(debug=True)
