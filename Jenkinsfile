@@ -20,5 +20,11 @@ pipeline {
                 bat '"C:\\Users\\Ramesh\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" -m pip install -r requirements.txt'
             }
         }
+
+        stage('Run Tests') {
+            steps {
+                bat '"C:\\Users\\Ramesh\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" -m pytest -v'
+            }
+        }
     }
 }
