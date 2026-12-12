@@ -21,6 +21,12 @@ pipeline {
             }
         }
 
+        stage('Check Docker Engine') {
+           steps {
+               bat '"C:\\Users\\Ramesh\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" info'
+           }
+        }
+
         stage('Install Dependencies') {
             steps {
                 bat '"C:\\Users\\Ramesh\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" -m pip install -r requirements.txt'
