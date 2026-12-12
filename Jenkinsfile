@@ -11,7 +11,7 @@ pipeline {
 
         stage('Check Python') {
             steps {
-                bat 'python --version'
+                bat '"C:\\Users\\Ramesh\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" --version'
             }
         }
     }
