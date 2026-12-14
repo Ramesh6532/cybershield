@@ -1,0 +1,6 @@
+apiVersion: v2
+name: cybershield-chart
+description: Helm chart for CyberShield cybersecurity application
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

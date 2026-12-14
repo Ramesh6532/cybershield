@@ -3,8 +3,16 @@ from flask import Flask, render_template, request
 from urllib.parse import urlparse
 import ipaddress
 import re
+import logging
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s: %(message)s"
+)
 
 app = Flask(__name__)
+app.logger.setLevel(logging.INFO)
+app.logger.info("CyberShield application initialized")
 
 def scan_url(url):
     if not isinstance(url, str) or not url.strip():
@@ -76,6 +84,8 @@ def scan():
     url = request.form.get("url", "")
     result, message = scan_url(url)
 
+    app.logger.info("URL scan completed: %s", result)
+
     return render_template(
         "index.html",
         result=result,
@@ -105,6 +115,15 @@ def analyze_message(message):
     if re.search(r'\b(otp|one.time password|upi pin)\b', text):
         findings.append(
             "Contains OTP or PIN-related language. Never share these secrets."
+        )
+    # Suspicious account security requests
+    if re.search(
+        r'\b(review your account|account security settings|'
+        r'confirm your account details|unusual account activity)\b',
+        text
+    ):
+        findings.append(
+            "Contains an account-security request. Verify through the official service."
         )
     # KYC scam detection
     if re.search(
@@ -191,6 +210,11 @@ def analyze_message_route():
     message = request.form.get("message", "")
 
     findings = analyze_message(message)
+
+    app.logger.info(
+        "Scam message analysis completed. Findings: %d",
+        len(findings)
+    )
     # Calculate risk level
     if len(findings) == 0:
         risk_level = "LOW"

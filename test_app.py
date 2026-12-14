@@ -138,3 +138,28 @@ def test_analyze_message_route():
     assert response.status_code == 200
     assert b"HIGH" in response.data
     assert b"Analysis Results" in response.data
+def test_medium_risk_message():
+    result = analyze_message(
+        "Your account security settings need attention. "
+        "Please review your account details soon."
+    )
+
+    assert len(result) == 1
+    assert "account-security request" in result[0]
+
+
+def test_medium_risk_message_route():
+    client = app.test_client()
+
+    response = client.post(
+        "/analyze-message",
+        data={
+            "message": (
+                "Your account security settings need attention. "
+                "Please review your account details soon."
+            )
+        }
+    )
+
+    assert response.status_code == 200
+    assert b"MEDIUM" in response.data
