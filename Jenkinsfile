@@ -8,6 +8,7 @@ pipeline {
         KUBECTL = 'C:\\Users\\Ramesh\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\kubectl.exe'
         HELM = 'C:\\Users\\Ramesh\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Helm.Helm_Microsoft.Winget.Source_8wekyb3d8bbwe\\windows-amd64\\helm.exe'
         KUBECONFIG = 'C:\\Users\\Ramesh\\.kube\\config'
+        CYBERSHIELD_SECRET_KEY = credentials('cybershield-test-secret')
         IMAGE_TAG = "ci-${BUILD_NUMBER}"
     }
 
