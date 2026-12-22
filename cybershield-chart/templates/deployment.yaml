@@ -40,6 +40,12 @@ spec:
           {{- end }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: CYBERSHIELD_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: cybershield-secret
+                  key: CYBERSHIELD_SECRET_KEY
           ports:
             - name: http
               containerPort: {{ .Values.service.port }}
