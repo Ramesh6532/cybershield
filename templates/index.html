@@ -173,6 +173,7 @@ button:hover {
         <h3 id="url-scanner">Check a suspicious website URL</h3>
 
 <form action="/scan" method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
     <input
         type="text"
@@ -205,76 +206,21 @@ button:hover {
         placeholder="Enter a password"
         autocomplete="new-password"
     >
-<button type="button" onclick="togglePassword()">
+<button type="button" id="togglePasswordButton">
     Show / Hide Password
 </button>
-    <button type="button" onclick="checkPassword()">
-        Check Password
-    </button>
-
+<button type="button" id="checkPasswordButton">
+    Check Password
+</button>
     <h3 id="strengthResult"></h3>
 <div style="width: 85%; height: 10px; background: #334155; border-radius: 10px; margin: 15px auto;">
     <div id="strengthBar" style="height: 10px; width: 0%; background: red; border-radius: 10px; transition: width 0.5s ease, background 0.5s ease;"></div>
 </div>
     <p id="passwordMessage"></p>
 </section>
-<script>
-function togglePassword() {
-    const passwordInput = document.getElementById("passwordInput");
+<script src="{{ url_for('static', filename='password-checker.js') }}" defer></script>
 
-    if (passwordInput.type === "password") {
-        passwordInput.type = "text";
-    } else {
-        passwordInput.type = "password";
-    }
-}
-function checkPassword() {
-    const password = document.getElementById("passwordInput").value;
-    const result = document.getElementById("strengthResult");
-    const message = document.getElementById("passwordMessage");
-    const bar = document.getElementById("strengthBar");
-
-  if (password.length === 0) {
-    result.textContent = "Enter a password";
-    result.style.color = "white";
-    message.textContent = "";
-    bar.style.width = "0%";
-    return;
-}
-
-    let score = 0;
-
-    if (password.length >= 8) score++;
-    if (password.length >= 12) score++;
-    if (/[a-z]/.test(password)) score++;
-    if (/[A-Z]/.test(password)) score++;
-    if (/[0-9]/.test(password)) score++;
-    if (/[^A-Za-z0-9]/.test(password)) score++;
-
-   if (score <= 2) {
-    result.textContent = "Weak Password";
-    result.style.color = "red";
-    bar.style.width = "30%";
-    bar.style.background = "red";
-    message.textContent = "Try a longer password with a mix of characters.";
-
-} else if (score <= 4) {
-    result.textContent = "Medium Password";
-    result.style.color = "orange";
-    bar.style.width = "65%";
-    bar.style.background = "orange";
-    message.textContent = "Your password could be stronger. Try adding more variety.";
-
-} else {
-    result.textContent = "Strong Password";
-    result.style.color = "lightgreen";
-    bar.style.width = "100%";
-    bar.style.background = "lightgreen";
-    message.textContent = "Good result! Consider using a unique password.";
-}
-}
-
-</script>
+    
 <section id="scam-awareness" class="scam-centre">
     <h2>Scam Awareness Centre</h2>
     <p>Learn how to identify and avoid common online scams.</p>
@@ -316,6 +262,7 @@ function checkPassword() {
     <p>Paste a suspicious SMS, WhatsApp message, or email to check for warning signs.</p>
 
     <form action="/analyze-message#analysis-results" method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <textarea
             name="message"
             placeholder="Paste your suspicious message here..."

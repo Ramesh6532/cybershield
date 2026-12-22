@@ -1,5 +1,12 @@
+import re
 from app import app, analyze_message, scan_url
-
+def get_csrf_token(client):
+    response = client.get("/")
+    match = re.search(
+        rb'name="csrf_token" value="([^"]+)"',
+        response.data
+    )
+    return match.group(1).decode()
 
 def test_empty_message():
     result = analyze_message("")
@@ -121,9 +128,12 @@ def test_scan_route():
     client = app.test_client()
 
     response = client.post(
-        "/scan",
-        data={"url": "https://example.com"}
-    )
+    "/scan",
+    data={
+        "url": "https://example.com",
+        "csrf_token": get_csrf_token(client)
+    }
+)
 
     assert response.status_code == 200
     assert b"No obvious warning detected" in response.data
@@ -131,9 +141,12 @@ def test_analyze_message_route():
     client = app.test_client()
 
     response = client.post(
-        "/analyze-message",
-        data={"message": "URGENT! Your account will be blocked. Click this link immediately."}
-    )
+    "/analyze-message",
+    data={
+        "message": "URGENT! Your account will be blocked. Click this link immediately.",
+        "csrf_token": get_csrf_token(client)
+    }
+)
 
     assert response.status_code == 200
     assert b"HIGH" in response.data
@@ -152,14 +165,15 @@ def test_medium_risk_message_route():
     client = app.test_client()
 
     response = client.post(
-        "/analyze-message",
-        data={
-            "message": (
-                "Your account security settings need attention. "
-                "Please review your account details soon."
-            )
-        }
-    )
+    "/analyze-message",
+    data={
+        "message": (
+            "Your account security settings need attention. "
+            "Please review your account details soon."
+        ),
+        "csrf_token": get_csrf_token(client)
+    }
+)
 
     assert response.status_code == 200
     assert b"MEDIUM" in response.data

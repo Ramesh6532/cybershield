@@ -1,10 +1,11 @@
-
+import os
 from flask import Flask, render_template, request
 from prometheus_flask_exporter import PrometheusMetrics
 from urllib.parse import urlparse
 import ipaddress
 import re
 import logging
+from flask_wtf.csrf import CSRFProtect
 
 logging.basicConfig(
     level=logging.INFO,
@@ -12,9 +13,19 @@ logging.basicConfig(
 )
 
 app = Flask(__name__)
+app.config["SECRET_KEY"] = os.environ.get("CYBERSHIELD_SECRET_KEY")
+csrf = CSRFProtect(app)
+app.config["MAX_CONTENT_LENGTH"] = 1 * 1024 * 1024
 metrics = PrometheusMetrics(app)
 app.logger.setLevel(logging.INFO)
 app.logger.info("CyberShield application initialized")
+@app.after_request
+def add_security_headers(response):
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "SAMEORIGIN"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Content-Security-Policy"] = "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'self'"
+    return response
 
 def scan_url(url):
     if not isinstance(url, str) or not url.strip():
