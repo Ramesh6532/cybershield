@@ -1,5 +1,9 @@
 # CyberShield – Cybersecurity Awareness & Protection Platform
 
+## Application Screenshot
+
+![CyberShield Homepage](screenshots/cybershield-homepage.webp)
+
 
 
 CyberShield is a web-based cybersecurity application built with Python and Flask. It helps users identify potentially suspicious URLs, evaluate password strength, recognize common online scams, and analyze suspicious messages.
