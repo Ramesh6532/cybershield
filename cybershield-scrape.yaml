@@ -1,0 +1,5 @@
+- job_name: 'cybershield'
+  metrics_path: '/metrics'
+  static_configs:
+    - targets:
+        - 'cybershield-cybershield-chart.cybershield.svc.cluster.local:5000'
