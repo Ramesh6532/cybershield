@@ -5,3 +5,7 @@ __pycache__/
 instance/
 .pytest_cache/
 cybershield-ci.tar
+# Backup and local database files
+Jenkinsfile.backup
+grafana-backup.db
+grafana-current.db
