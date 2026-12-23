@@ -19,4 +19,4 @@ EXPOSE 5000
 
 USER 1000
 
-CMD ["python", "app.py"]
+CMD ["gunicorn", "--workers", "1", "--threads", "4", "--bind", "0.0.0.0:5000", "--access-logfile", "-", "--error-logfile", "-", "app:app"]

@@ -47,6 +47,8 @@ spec:
                 secretKeyRef:
                   name: cybershield-secret
                   key: CYBERSHIELD_SECRET_KEY
+            - name: HOME
+              value: /tmp
           ports:
             - name: http
               containerPort: {{ .Values.service.port }}

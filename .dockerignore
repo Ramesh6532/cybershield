@@ -3,3 +3,10 @@ __pycache__/
 .pytest_cache/
 .git/
 *.pyc
+*.db
+*.tar
+Jenkinsfile*
+cybershield-chart/
+cybershield-pvc.yaml
+helm-test-pvc.yaml
+cybershield-scrape.yaml
