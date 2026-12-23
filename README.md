@@ -8,6 +8,10 @@
 
 ![Jenkins Pipeline Success](screenshots/jenkins-pipeline.webp)
 
+## Kubernetes Deployment
+
+![Kubernetes Deployment](screenshots/kubernetes-deployment.webp)
+
 
 
 CyberShield is a web-based cybersecurity application built with Python and Flask. It helps users identify potentially suspicious URLs, evaluate password strength, recognize common online scams, and analyze suspicious messages.
