@@ -12,6 +12,16 @@
 
 ![Kubernetes Deployment](screenshots/kubernetes-deployment.webp)
 
+## Grafana Monitoring
+
+### CPU and Memory Usage
+
+![Grafana CPU and Memory](screenshots/grafana-monitoring-1.webp)
+
+### HTTP Request Rate and Application Health
+
+![Grafana HTTP Requests and Health](screenshots/grafana-monitoring-2.webp)
+
 
 
 CyberShield is a web-based cybersecurity application built with Python and Flask. It helps users identify potentially suspicious URLs, evaluate password strength, recognize common online scams, and analyze suspicious messages.
