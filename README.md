@@ -82,92 +82,26 @@ The project also demonstrates an end-to-end DevOps workflow using Docker, Jenkin
 
 | Source Control | Git, GitHub |
 
-
-
 ## Architecture
 
-
-
-```text
-
-Developer
-
-&#x20;   |
-
-&#x20;   v
-
-&#x20;GitHub Repository
-
-&#x20;   |
-
-&#x20;   v
-
-&#x20;Jenkins CI/CD Pipeline
-
-&#x20;   |
-
-&#x20;   +--> Checkout Source Code
-
-&#x20;   |
-
-&#x20;   +--> Check Python and Docker
-
-&#x20;   |
-
-&#x20;   +--> Install Dependencies
-
-&#x20;   |
-
-&#x20;   +--> Run Pytest
-
-&#x20;   |
-
-&#x20;   +--> Build Docker Image
-
-&#x20;   |
-
-&#x20;   +--> Deploy using Helm
-
-&#x20;             |
-
-&#x20;             v
-
-&#x20;      Kubernetes Cluster
-
-&#x20;             |
-
-&#x20;             v
-
-&#x20;      CyberShield Application
-
-&#x20;        (3 Replicas)
-
-&#x20;             |
-
-&#x20;       +-----+------+
-
-&#x20;       |            |
-
-&#x20;       v            v
-
-&#x20;   Prometheus    Health Endpoint
-
-&#x20;       |
-
-&#x20;       v
-
-&#x20;    Grafana
-
-&#x20;       |
-
-&#x20;       v
-
-&#x20;  Email Alerts
+```mermaid
+flowchart TD
+    A[Developer] --> B[GitHub Repository]
+    B --> C[Jenkins CI/CD Pipeline]
+    C --> D[Checkout Source Code]
+    D --> E[Environment Checks]
+    E --> F[Install Dependencies]
+    F --> G[Run Pytest]
+    G --> H[Build Docker Image]
+    H --> I[Deploy using Helm]
+    I --> J[Kubernetes Cluster]
+    J --> K[CyberShield Application]
+    K --> L[3 Application Replicas]
+    L --> M[Prometheus Monitoring]
+    M --> N[Grafana Dashboards]
+    N --> O[Email Alerts]
 
 ```
-
-
-
 ## CI/CD Pipeline
 
 
