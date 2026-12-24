@@ -300,7 +300,7 @@ python -m pip\_audit -r requirements.txt
 
 ```
 
-
+**Latest Audit Result:** No known vulnerabilities found in the project dependencies.
 
 ## Docker
 
