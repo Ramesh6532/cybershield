@@ -30,6 +30,14 @@ CyberShield is a web-based cybersecurity application built with Python and Flask
 
 The project also demonstrates an end-to-end DevOps workflow using Docker, Jenkins, Kubernetes, Helm, Prometheus, and Grafana.
 
+## Project Status
+
+CyberShield is currently deployed and running on a local Docker Desktop Kubernetes cluster.
+
+The project includes automated CI/CD using Jenkins, Helm-based deployment, three application replicas, Horizontal Pod Autoscaling, Prometheus monitoring, and Grafana email alerting.
+
+This is currently a local deployment and is not publicly hosted.
+
 
 
 ## Features
@@ -47,6 +55,12 @@ The project also demonstrates an end-to-end DevOps workflow using Docker, Jenkin
 - **Health Endpoint:** Provides an application health check at `/health`.
 
 - **Security Headers:** Adds HTTP security headers to application responses.
+
+## Limitations
+
+- URL scanning uses heuristic checks and does not guarantee detection of all malicious websites.
+- Message analysis uses predefined patterns and cannot identify every phishing or scam message.
+- Password strength results are advisory and do not guarantee account security.
 
 
 
@@ -295,12 +309,10 @@ pytest -v
 ```bash
 
 python -m pip install pip-audit
-
-python -m pip\_audit -r requirements.txt
-
+pip-audit
 ```
 
-**Latest Audit Result:** No known vulnerabilities found in the project dependencies.
+**Latest Audit Result (24 December 2026):** No known vulnerabilities found in the audited Python environment.
 
 ## Docker
 
