@@ -172,7 +172,23 @@ Deployment features include:
 
 - Persistent volume configuration.
 
+### Browser Access
 
+CyberShield and Grafana are accessible through Traefik Gateway API without requiring `kubectl port-forward`.
+
+| Application | Browser URL |
+|---|---|
+| CyberShield | http://cybershield.localhost:9080 |
+| Grafana | http://grafana.localhost:9080 |
+
+**Traefik configuration:**
+- Ingress controller: Traefik
+- Gateway API routing using HTTPRoute resources.
+- LoadBalancer service.
+- HTTP exposed port: `9080`
+- HTTPS exposed port: `9443`
+
+**Note:** These URLs are available while Docker Desktop and its Kubernetes cluster are running. HTTP access is currently configured; HTTPS access has not yet been verified.
 
 ## Monitoring and Alerting
 
