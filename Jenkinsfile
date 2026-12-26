@@ -38,6 +38,15 @@ pipeline {
             }
         }
 
+        stage('Check Trivy') {
+            steps {
+                bat '''
+                    whoami
+                    "C:\\Users\\Ramesh\\AppData\\Local\\Microsoft\\WinGet\\Packages\\AquaSecurity.Trivy_Microsoft.Winget.Source_8wekyb3d8bbwe\\trivy.exe" --version
+                '''
+            }
+        }
+
         stage('Install Dependencies') {
             steps {
                 bat '"%PYTHON%" -m pip install -r requirements.txt'
