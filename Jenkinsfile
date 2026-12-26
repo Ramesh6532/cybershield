@@ -38,30 +38,6 @@ pipeline {
             }
         }
 
-        stage('Build Docker Image') {
-            steps {
-                bat '"%DOCKER%" build -t cybershield:%IMAGE_TAG% .'
-            }
-        }
-
-        stage('Trivy Security Scan') {
-            steps {
-                bat '''
-                    "C:\\Users\\Ramesh\\AppData\\Local\\Microsoft\\WinGet\\Packages\\AquaSecurity.Trivy_Microsoft.Winget.Source_8wekyb3d8bbwe\\trivy.exe" image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed cybershield:%IMAGE_TAG%
-                '''
-            }
-        }
-
-        stage('Deploy to Kubernetes') {
-            steps {
-                bat '''
-                    set KUBECONFIG=%KUBECONFIG%
-                    "%DOCKER%" images cybershield:%IMAGE_TAG%
-                    "%HELM%" upgrade cybershield cybershield-chart -n cybershield --set image.tag=%IMAGE_TAG%
-                    "%KUBECTL%" rollout status deployment/cybershield-cybershield-chart -n cybershield --timeout=180s
-                '''
-            }
-        }
 
         stage('Install Dependencies') {
             steps {
@@ -81,6 +57,13 @@ pipeline {
             }
         }
 
+        stage('Trivy Security Scan') {
+            steps {
+                bat '''
+                    "C:\\Users\\Ramesh\\AppData\\Local\\Microsoft\\WinGet\\Packages\\AquaSecurity.Trivy_Microsoft.Winget.Source_8wekyb3d8bbwe\\trivy.exe" image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed cybershield:%IMAGE_TAG%
+                '''
+            }
+        }
         stage('Deploy to Kubernetes') {
             steps {
                 bat '''
