@@ -1,5 +1,8 @@
 import re
 from app import app, analyze_message, scan_url
+
+app.config["SECRET_KEY"] = "test-only-secret-key"
+
 def get_csrf_token(client):
     response = client.get("/")
     match = re.search(

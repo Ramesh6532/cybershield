@@ -10,3 +10,5 @@ Jenkinsfile.backup
 grafana-backup.db
 grafana-current.db
 certs/
+trivy-report.json
+trivy-os-report.json
