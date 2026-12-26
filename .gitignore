@@ -9,3 +9,4 @@ cybershield-ci.tar
 Jenkinsfile.backup
 grafana-backup.db
 grafana-current.db
+certs/
